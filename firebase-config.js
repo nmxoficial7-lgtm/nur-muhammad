@@ -1,10 +1,10 @@
-// Paste the Web App config from Firebase Console > Project settings > Your apps.
+// Paste your Firebase web-app configuration here from Firebase Console.
 export const firebaseConfig = {
- apiKey:"PASTE_API_KEY",
- authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
- projectId:"PASTE_PROJECT_ID",
- storageBucket:"PASTE_PROJECT_ID.appspot.com",
- messagingSenderId:"PASTE_MESSAGING_SENDER_ID",
- appId:"PASTE_APP_ID"
+  apiKey: "PASTE_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
 };
-export const YOUTUBE_CHANNEL="https://youtube.com/@nur__muhammad_official-m4n?si=4c8lYbLPS-Qps1XM";
+// Never put an admin password or service-account private key in this file.
