@@ -1,1 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Nur Muhammad Official</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NUR <span>MUHAMMAD</span></a><a href="index.html">← Website</a></header><main class="section"><p class="eyebrow">PRIVATE CONTROL PANEL</p><h2>Admin <span>Login</span></h2><p class="muted">Authorized administrator only.</p><form id="login" class="form compact"><label>Admin email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="btn gold">Secure Login</button><p id="msg" class="status"></p></form><div id="panel" hidden class="form"><h2>Dashboard</h2><p class="muted">Manage public music, review permission requests and client messages.</p><button id="logout" class="btn outline">Log out</button><h3>Publish a song</h3><form id="songForm"><label>Song title<input id="songTitle" required maxlength="160"></label><label>Artist<input id="songArtist" value="Nur Muhammad"></label><label>Listen link<input id="songLink" type="url"></label><button class="btn gold">Publish song</button></form><h3>Latest license requests</h3><div id="requests" class="notice">Loading after login…</div><h3>Client messages</h3><div id="messages" class="notice">Loading after login…</div><p class="notice">Certificate issuance: review ownership and rights first. Use the License Certificate page template in this package and issue only after explicit approval.</p></div></main><script type="module" src="admin.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | Nur Muhammad Official</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">NUR <span>MUHAMMAD</span></a>
+<a href="index.html">← Website</a>
+</header>
+
+<main class="section">
+<p class="eyebrow">PRIVATE CONTROL PANEL</p>
+<h2>Admin <span>Login</span></h2>
+<p class="muted">Authorized administrator only.</p>
+
+<form id="login" class="form compact">
+<label>Admin email<input id="email" type="email" required></label>
+<label>Password<input id="password" type="password" required></label>
+<button class="btn gold">Secure Login</button>
+<p id="msg" class="status"></p>
+</form>
+
+<div id="panel" hidden class="form">
+<h2>Admin Dashboard</h2>
+<button id="logout" class="btn outline">Log out</button>
+
+<h3>Publish a song</h3>
+<form id="songForm">
+<label>Song title<input id="songTitle" required></label>
+<label>Artist<input id="songArtist" value="Nur Muhammad"></label>
+<label>Listen link<input id="songLink" type="url"></label>
+<button class="btn gold">Publish song</button>
+</form>
+
+<h3>Generate Music License Certificate</h3>
+<form id="certificateForm">
+<label>Certificate holder<input id="certName" required maxlength="100"></label>
+<label>Song title<input id="certSong" required maxlength="160"></label>
+<label>Permission type<input id="certType" required maxlength="150"></label>
+<label>Project / Platform<input id="certProject" maxlength="200"></label>
+<label>Validity date<input id="certValidity" type="date" required></label>
+<label><input id="rightsApproved" type="checkbox" required> I confirm that the rights and permission have been reviewed and approved.</label>
+<button class="btn gold">Generate Certificate PDF</button>
+<p id="certStatus" class="status"></p>
+</form>
+
+<h3>Latest Certificates</h3>
+<div id="certificates" class="notice">Loading...</div>
+
+<h3>Latest License Requests</h3>
+<div id="requests" class="notice">Loading...</div>
+
+<h3>Client Messages</h3>
+<div id="messages" class="notice">Loading...</div>
+</div>
+</main>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
