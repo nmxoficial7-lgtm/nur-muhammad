@@ -1,4 +1,3 @@
-
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,collection,addDoc,serverTimestamp,getDocs,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -12,12 +11,10 @@ const $=s=>document.querySelector(s);
 
 $("#login").addEventListener("submit",async e=>{
  e.preventDefault();
- $("#msg").textContent="Signing in…";
+ $("#msg").textContent="Signing in...";
  try{
   await signInWithEmailAndPassword(auth,$("#email").value,$("#password").value);
- }catch(err){
-  $("#msg").textContent="Login failed. Check credentials.";
- }
+ }catch(err){$("#msg").textContent="Login failed. Check credentials.";}
 });
 
 onAuthStateChanged(auth,async user=>{
@@ -26,6 +23,7 @@ onAuthStateChanged(auth,async user=>{
   $("#panel").hidden=false;
   await loadList("licenseRequests","#requests");
   await loadList("messages","#messages");
+  await loadList("certificates","#certificates");
  }else{
   if(user) await signOut(auth);
   $("#login").hidden=false;
@@ -39,16 +37,82 @@ $("#songForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
   await addDoc(collection(db,"publicSongs"),{
-   title:$("#songTitle").value,
-   artist:$("#songArtist").value,
-   link:$("#songLink").value,
+   title:$("#songTitle").value.trim(),
+   artist:$("#songArtist").value.trim(),
+   link:$("#songLink").value.trim(),
    createdAt:serverTimestamp()
   });
   $("#songForm").reset();
   alert("Song published.");
- }catch(e){
-  alert("Could not publish. Check admin security rules.");
- }
+ }catch(err){alert("Could not publish. Check security rules.");}
+});
+
+$("#certificateForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=$("#certificateForm button");
+ button.disabled=true;
+ $("#certStatus").textContent="Generating certificate...";
+
+ try{
+  const name=$("#certName").value.trim();
+  const song=$("#certSong").value.trim();
+  const type=$("#certType").value.trim();
+  const project=$("#certProject").value.trim();
+  const validity=$("#certValidity").value;
+
+  if(!$("#rightsApproved").checked) throw new Error("Rights approval is required.");
+
+  const ref=await addDoc(collection(db,"certificates"),{
+   holder:name,
+   song,
+   permission:type,
+   project,
+   validity,
+   issuer:"Nur Muhammad Official",
+   status:"issued",
+   createdAt:serverTimestamp()
+  });
+
+  const certId="NM-"+ref.id.toUpperCase();
+  const date=new Date().toLocaleDateString("en-IN");
+
+  const w=window.open("","_blank");
+  if(!w) throw new Error("Allow pop-ups to print the certificate.");
+
+  const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  w.document.write(`<!doctype html><html><head><title>Music License Certificate</title>
+  <style>
+  body{font-family:Georgia,serif;background:#eee;padding:25px;color:#171717}
+  .paper{background:white;border:10px double #b38a35;padding:45px;text-align:center;max-width:850px;margin:auto}
+  h1{color:#9b762d;font-size:34px}h2{font-size:25px}
+  .gold{color:#9b762d}.id{margin-top:30px;padding:12px;border:1px solid #b38a35}
+  .small{font-size:13px;color:#555;margin-top:25px}
+  @media print{body{background:white;padding:0}.paper{max-width:none}}
+  </style></head><body>
+  <div class="paper">
+  <p class="gold">NUR MUSIC PRODUCTION PRESENTS</p>
+  <h1>MUSIC LICENSE CERTIFICATE</h1>
+  <p>This certificate confirms that permission has been granted to</p>
+  <h2>${safe(name)}</h2>
+  <p>for the approved use of the following music:</p>
+  <h2 class="gold">${safe(song)}</h2>
+  <p><b>Permission:</b> ${safe(type)}</p>
+  <p><b>Project / Platform:</b> ${safe(project||"As approved")}</p>
+  <p><b>Issue date:</b> ${safe(date)}</p>
+  <p><b>Valid until:</b> ${safe(validity)}</p>
+  <div class="id"><b>Certificate ID</b><br>${safe(certId)}</div>
+  <p class="small">Issued by Nur Muhammad Official. Valid only for the approved use and rights stated in the license agreement. Verify this certificate using its ID through the official website.</p>
+  </div><script>window.onload=()=>window.print();<\/script>
+  </body></html>`);
+  w.document.close();
+
+  $("#certStatus").textContent="Certificate created: "+certId;
+  $("#certificateForm").reset();
+  await loadList("certificates","#certificates");
+ }catch(err){
+  $("#certStatus").textContent=err.message||"Certificate could not be generated.";
+ }finally{button.disabled=false;}
 });
 
 async function loadList(col,selector){
@@ -58,11 +122,10 @@ async function loadList(col,selector){
   box.textContent="";
   if(snap.empty){box.textContent="No records yet.";return;}
   snap.forEach(d=>{
-   const x=d.data(),p=document.createElement("p");
+   const x=d.data();
+   const p=document.createElement("p");
    p.textContent=Object.entries(x).filter(([k])=>k!=="createdAt").map(([k,v])=>k+": "+String(v)).join(" | ");
    box.append(p);
   });
- }catch(e){
-  $(selector).textContent="Access denied or no records.";
- }
+ }catch(e){$(selector).textContent="Could not load records. Check Firestore rules.";}
 }
