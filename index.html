@@ -1,10 +1,83 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><meta name="description" content="Nur Muhammad Official — music, releases and licensing."><title>Nur Muhammad Official</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><a class="brand" href="#home">NUR <span>MUHAMMAD</span></a><button class="hamb" id="hamb" aria-label="Open menu">☰</button><nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#music">Music</a><a href="#videos">Videos</a><a href="#licensing">Licensing</a><a href="#contact">Contact</a><a class="adminlink" href="admin.html">Admin</a></nav></header>
-<main><section class="hero" id="home"><div class="glow"></div><p class="eyebrow">INDEPENDENT ARTIST • MUSIC CREATOR</p><h1>NUR <span>MUHAMMAD</span></h1><p class="lead">Music, creativity & stories that connect.</p><div class="actions"><a class="btn gold" href="#music">Explore Music</a><a class="btn outline" href="#licensing">Request a Music License</a></div><div class="scroll">SCROLL TO EXPLORE ↓</div></section>
-<section class="section" id="about"><p class="eyebrow">THE ARTIST</p><h2>About <span>Nur Muhammad</span></h2><p class="muted wide">Welcome to the official platform of Nur Muhammad. Discover music releases, videos, creative projects and official licensing information. Follow the official channels for new updates.</p><div class="stats"><div><b>Artist</b><small>Nur Muhammad</small></div><div><b>Label</b><small>Nur Music Production</small></div><div><b>Platform</b><small>Official Website</small></div></div></section>
-<section class="section dark" id="music"><p class="eyebrow">LISTEN & DISCOVER</p><h2>Music <span>Library</span></h2><p class="muted">Official releases and selected projects.</p><div id="songGrid" class="cards"><article class="song"><div class="cover">NM</div><h3>Scars &amp; Silence</h3><p class="muted">Nur Muhammad</p><span class="tag">Official Release</span></article><article class="song"><div class="cover">NM</div><h3>More music coming soon</h3><p class="muted">Check back for updates.</p></article></div></section>
-<section class="section" id="videos"><p class="eyebrow">WATCH</p><h2>Latest <span>Videos</span></h2><div id="videoArea" class="video-box"><p class="muted">Latest video link will appear here when published by the admin.</p></div><a class="btn outline" id="channelLink" href="https://www.youtube.com/" target="_blank" rel="noopener">Visit YouTube Channel ↗</a></section>
-<section class="section dark" id="licensing"><p class="eyebrow">OFFICIAL PERMISSIONS</p><h2>Music <span>Licensing Centre</span></h2><p class="muted wide">Request permission to reuse an eligible song, use music in a video, or obtain a license document. Every request is reviewed before permission is granted.</p><form id="licenseForm" class="form"><div class="formgrid"><label>Your full name<input name="name" required maxlength="100"></label><label>Email address<input name="email" type="email" required maxlength="160"></label><label>Song title<input name="song" required maxlength="160"></label><label>Permission type<select name="type" required><option value="">Choose permission</option><option>Reuse song in a video</option><option>Use music in a project</option><option>Commercial use enquiry</option><option>Request official license certificate</option></select></label><label>Platform / project link<input name="link" type="url" placeholder="https://..." maxlength="500"></label><label>Intended use<textarea name="purpose" required maxlength="1200" rows="3"></textarea></label></div><label class="check"><input type="checkbox" required> I understand that submitting this form is only a request, not permission to use the music.</label><button class="btn gold" type="submit">Submit License Request</button><p id="licenseStatus" class="status" aria-live="polite"></p></form><div class="notice"><b>Important:</b> Licenses can only be issued for songs and rights that Nur Muhammad / Nur Music Production owns or is authorized to license. Third-party beats, samples, compositions, vocals or distributed recordings may require separate permission.</div></section>
-<section class="section" id="contact"><p class="eyebrow">GET IN TOUCH</p><h2>Contact <span>Us</span></h2><form id="contactForm" class="form compact"><label>Name<input name="name" required maxlength="100"></label><label>Email<input name="email" type="email" required maxlength="160"></label><label>Message<textarea name="message" rows="4" required maxlength="2000"></textarea></label><button class="btn gold">Send Message</button><p id="contactStatus" class="status"></p></form><div class="social"><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div></section></main><footer>© <span id="year"></span> Nur Muhammad Official. All rights reserved. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
-<script type="module" src="app.js"></script></body></html>
+
+<section class="section dark" id="licensing">
+  <p class="eyebrow">OFFICIAL PERMISSIONS</p>
+  <h2>Music <span>Licensing Centre</span></h2>
+
+  <p class="muted wide">
+    Apply for an official music licence from
+    Nur Music Production.
+  </p>
+
+  <div class="notice">
+    <b>Licence Fee</b>
+    <h2 id="licencePrice">Loading price...</h2>
+    <p>Price set by the administrator.</p>
+  </div>
+
+  <form id="licenseForm" class="form">
+
+    <div class="formgrid">
+      <label>Full Name
+        <input name="name" required maxlength="100">
+      </label>
+
+      <label>Email Address
+        <input name="email" type="email" required maxlength="160">
+      </label>
+
+      <label>Song Title
+        <input name="song" required maxlength="160">
+      </label>
+
+      <label>Permission Type
+        <select name="type" required>
+          <option value="">Choose permission</option>
+          <option>Reuse song in a video</option>
+          <option>Use music in a project</option>
+          <option>Commercial use</option>
+        </select>
+      </label>
+
+      <label>Platform / Project Link
+        <input name="link" type="url" maxlength="500">
+      </label>
+
+      <label>Intended Use
+        <textarea name="purpose" required maxlength="1200"></textarea>
+      </label>
+
+      <label>PhonePe Transaction ID
+        <input name="transactionId" required maxlength="100">
+      </label>
+
+      <label>Payment Screenshot
+        <input
+          name="paymentScreenshot"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          required
+        >
+      </label>
+    </div>
+
+    <div class="notice">
+      <b>Payment Instructions</b>
+      <p>Pay the displayed licence fee using the official UPI details.</p>
+      <p id="paymentUPI">UPI details will be updated by admin.</p>
+      <p>Upload your payment screenshot after payment.</p>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" required>
+      I understand that my payment will remain
+      pending until administrator verification.
+    </label>
+
+    <button class="btn gold" type="submit">
+      Submit Licence & Payment Proof
+    </button>
+
+    <p id="licenseStatus" class="status"></p>
+
+  </form>
+</section>
