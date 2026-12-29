@@ -1,83 +1,50 @@
-
 <section class="section dark" id="licensing">
   <p class="eyebrow">OFFICIAL PERMISSIONS</p>
   <h2>Music <span>Licensing Centre</span></h2>
 
   <p class="muted wide">
-    Apply for an official music licence from
+    Apply for official music permission from
     Nur Music Production.
   </p>
 
-  <div class="notice">
-    <b>Licence Fee</b>
-    <h2 id="licencePrice">Loading price...</h2>
-    <p>Price set by the administrator.</p>
-  </div>
-
   <form id="licenseForm" class="form">
-
     <div class="formgrid">
+
       <label>Full Name
-        <input name="name" required maxlength="100">
+        <input name="name" required>
       </label>
 
       <label>Email Address
-        <input name="email" type="email" required maxlength="160">
+        <input name="email" type="email" required>
       </label>
 
       <label>Song Title
-        <input name="song" required maxlength="160">
+        <input name="song" required>
       </label>
 
       <label>Permission Type
         <select name="type" required>
           <option value="">Choose permission</option>
-          <option>Reuse song in a video</option>
-          <option>Use music in a project</option>
-          <option>Commercial use</option>
+          <option>Video Reuse</option>
+          <option>Project Use</option>
+          <option>Commercial Use</option>
         </select>
       </label>
 
-      <label>Platform / Project Link
-        <input name="link" type="url" maxlength="500">
+      <label>Project Link
+        <input name="link" type="url">
       </label>
 
       <label>Intended Use
-        <textarea name="purpose" required maxlength="1200"></textarea>
+        <textarea name="purpose" required></textarea>
       </label>
 
-      <label>PhonePe Transaction ID
-        <input name="transactionId" required maxlength="100">
-      </label>
-
-      <label>Payment Screenshot
-        <input
-          name="paymentScreenshot"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          required
-        >
-      </label>
     </div>
-
-    <div class="notice">
-      <b>Payment Instructions</b>
-      <p>Pay the displayed licence fee using the official UPI details.</p>
-      <p id="paymentUPI">UPI details will be updated by admin.</p>
-      <p>Upload your payment screenshot after payment.</p>
-    </div>
-
-    <label class="check">
-      <input type="checkbox" required>
-      I understand that my payment will remain
-      pending until administrator verification.
-    </label>
 
     <button class="btn gold" type="submit">
-      Submit Licence & Payment Proof
+      Submit Licence Application
     </button>
 
     <p id="licenseStatus" class="status"></p>
-
   </form>
 </section>
