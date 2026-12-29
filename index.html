@@ -1,25 +1,114 @@
-<section class="section dark" id="licensing">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Official website of Nur Muhammad and Nur Music Production. Music, licensing and official updates.">
+<title>Nur Muhammad | Official</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="top">
+  <a href="#home" class="brand">NUR <span>MUHAMMAD</span></a>
+
+  <button class="hamb" id="hamb" aria-label="Open menu">☰</button>
+
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#music">Music</a>
+    <a href="#licensing">Licensing</a>
+    <a href="#contact">Contact</a>
+    <a href="admin.html" class="adminlink">Admin</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="glow"></div>
+  <p class="eyebrow">OFFICIAL ARTIST WEBSITE</p>
+
+  <h1>NUR <span>MUHAMMAD</span></h1>
+
+  <p class="lead">
+    Music • Creativity • Production
+  </p>
+
+  <p class="muted wide">
+    Welcome to the official digital platform of Nur Muhammad.
+    Discover music, explore projects and request official music permissions.
+  </p>
+
+  <div class="actions">
+    <a href="#music" class="btn gold">Explore Music</a>
+    <a href="#licensing" class="btn outline">Get Music License</a>
+  </div>
+
+  <p class="scroll">SCROLL TO EXPLORE ↓</p>
+</section>
+
+<section class="section" id="about">
+  <p class="eyebrow">ABOUT</p>
+  <h2>Welcome to <span>My World</span></h2>
+
+  <p class="muted wide">
+    Nur Muhammad is an independent artist and creative professional
+    passionate about music, video production and digital creativity.
+    This website is the official platform for music updates and
+    permission requests.
+  </p>
+
+  <div class="stats">
+    <div><b>ARTIST</b><small>Independent Music</small></div>
+    <div><b>CREATOR</b><small>Digital Production</small></div>
+    <div><b>OFFICIAL</b><small>Music Licensing</small></div>
+  </div>
+</section>
+
+<section class="section dark" id="music">
+  <p class="eyebrow">MUSIC COLLECTION</p>
+  <h2>Latest <span>Music</span></h2>
+
+  <p class="muted wide">
+    Explore the latest releases from Nur Music Production.
+  </p>
+
+  <div class="cards" id="songGrid">
+    <article class="song">
+      <div class="cover">NM</div>
+      <h3>Music Library</h3>
+      <p class="muted">Loading music...</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="licensing">
   <p class="eyebrow">OFFICIAL PERMISSIONS</p>
   <h2>Music <span>Licensing Centre</span></h2>
 
   <p class="muted wide">
-    Apply for official music permission from
-    Nur Music Production.
+    Apply for official music permission from Nur Music Production.
+    Submit your project details for review.
   </p>
 
   <form id="licenseForm" class="form">
     <div class="formgrid">
 
       <label>Full Name
-        <input name="name" required>
+        <input name="name" type="text" required maxlength="100">
       </label>
 
       <label>Email Address
-        <input name="email" type="email" required>
+        <input name="email" type="email" required maxlength="150">
       </label>
 
       <label>Song Title
-        <input name="song" required>
+        <input name="song" type="text" required maxlength="150">
       </label>
 
       <label>Permission Type
@@ -32,11 +121,11 @@
       </label>
 
       <label>Project Link
-        <input name="link" type="url">
+        <input name="link" type="url" placeholder="https://">
       </label>
 
       <label>Intended Use
-        <textarea name="purpose" required></textarea>
+        <textarea name="purpose" rows="4" required maxlength="1500"></textarea>
       </label>
 
     </div>
@@ -45,6 +134,65 @@
       Submit Licence Application
     </button>
 
-    <p id="licenseStatus" class="status"></p>
+    <p id="licenseStatus" class="status" aria-live="polite"></p>
   </form>
+
+  <div class="notice">
+    All applications are subject to review and approval by
+    Nur Music Production. Submission does not automatically grant
+    music usage rights. Wait for official confirmation.
+  </div>
 </section>
+
+<section class="section dark" id="contact">
+  <p class="eyebrow">GET IN TOUCH</p>
+  <h2>Contact <span>Us</span></h2>
+
+  <p class="muted wide">
+    For business enquiries, collaborations and official communication,
+    send us a message.
+  </p>
+
+  <form id="contactForm" class="form compact">
+
+    <label>Your Name
+      <input name="name" required maxlength="100">
+    </label>
+
+    <label>Email Address
+      <input name="email" type="email" required maxlength="150">
+    </label>
+
+    <label>Subject
+      <input name="subject" required maxlength="150">
+    </label>
+
+    <label>Your Message
+      <textarea name="message" rows="5" required maxlength="2000"></textarea>
+    </label>
+
+    <button class="btn gold" type="submit">Send Message</button>
+    <p id="contactStatus" class="status" aria-live="polite"></p>
+
+  </form>
+
+  <div class="social">
+    <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a>
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Nur Muhammad Official.</p>
+  <p>Presented by <a href="#home">Nur Music Production</a></p>
+  <p>
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="terms.html">Terms & Conditions</a>
+  </p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
