@@ -9,209 +9,107 @@ import {
   query,
   orderBy,
   limit,
-  getDocs,
-  doc,
-  getDoc
+  getDocs
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-import {
-  getStorage,
-  ref,
-  uploadBytes
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 import { firebaseConfig } from "./firebase-config.js";
 
-const $ = s => document.querySelector(s);
-
-$("#year").textContent = new Date().getFullYear();
-
-$("#hamb").addEventListener("click", () =>
-  $("#nav").classList.toggle("open")
-);
-
-document.querySelectorAll("#nav a").forEach(a =>
-  a.addEventListener("click", () =>
-    $("#nav").classList.remove("open")
-  )
-);
+const $ = selector => document.querySelector(selector);
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const storage = getStorage(app);
 
-// ADMIN CONTROLLED SETTINGS
-let licencePrice = 0;
-let upiId = "";
+$("#year").textContent = new Date().getFullYear();
 
-async function loadLicenceSettings() {
-  try {
-    const snap = await getDoc(
-      doc(db, "siteSettings", "licensing")
-    );
+$("#hamb").addEventListener("click", () => {
+  $("#nav").classList.toggle("open");
+});
 
-    if (!snap.exists()) throw new Error("Settings unavailable");
+document.querySelectorAll("#nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("#nav").classList.remove("open");
+  });
+});
 
-    const settings = snap.data();
-
-    licencePrice = Number(settings.price);
-    upiId = settings.upiId || "";
-
-    if (!Number.isFinite(licencePrice) || licencePrice <= 0) {
-      throw new Error("Invalid licence price");
-    }
-
-    $("#licencePrice").textContent =
-      "₹" + licencePrice.toLocaleString("en-IN");
-
-    $("#paymentUPI").textContent =
-      upiId ? "UPI ID: " + upiId : "UPI details pending admin setup.";
-
-  } catch (err) {
-    console.error(err);
-    $("#licencePrice").textContent = "Price unavailable";
-    $("#paymentUPI").textContent = "Payment details not configured.";
-  }
-}
-
-loadLicenceSettings();
-
-// LICENCE APPLICATION + SCREENSHOT
+// PAYMENT-FREE LICENCE APPLICATION
 const licenseForm = $("#licenseForm");
 
-licenseForm.addEventListener("submit", async e => {
-  e.preventDefault();
+licenseForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
   const button = licenseForm.querySelector("button");
   const status = $("#licenseStatus");
-  const formData = new FormData(licenseForm);
-
-  const file = formData.get("paymentScreenshot");
-
-  if (!licencePrice || !upiId) {
-    status.textContent = "Licence payment settings are not ready.";
-    return;
-  }
-
-  if (!(file instanceof File) || !file.size) {
-    status.textContent = "Please upload your payment screenshot.";
-    return;
-  }
-
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    status.textContent = "Only JPG, PNG and WEBP images are accepted.";
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    status.textContent = "Screenshot must be under 5 MB.";
-    return;
-  }
+  const data = new FormData(licenseForm);
 
   button.disabled = true;
-  status.textContent = "Submitting your application...";
+  status.textContent = "Submitting application...";
 
   try {
-    const application = {
-      name: String(formData.get("name") || "").trim(),
-      email: String(formData.get("email") || "").trim(),
-      song: String(formData.get("song") || "").trim(),
-      type: String(formData.get("type") || "").trim(),
-      link: String(formData.get("link") || "").trim(),
-      purpose: String(formData.get("purpose") || "").trim(),
-      transactionId: String(formData.get("transactionId") || "").trim(),
-      amount: licencePrice,
-      paymentStatus: "pending",
-      paymentProofPath: "",
+    await addDoc(collection(db, "licenseRequests"), {
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      song: String(data.get("song") || "").trim(),
+      type: String(data.get("type") || "").trim(),
+      link: String(data.get("link") || "").trim(),
+      purpose: String(data.get("purpose") || "").trim(),
       status: "pending",
+      paymentStatus: "not_required",
       createdAt: serverTimestamp()
-    };
-
-    const requestRef = await addDoc(
-      collection(db, "licenseRequests"),
-      application
-    );
-
-    const extension =
-      file.type === "image/png" ? "png" :
-      file.type === "image/webp" ? "webp" : "jpg";
-
-    const path =
-      "paymentProofs/" + requestRef.id + "/proof." + extension;
-
-    const storageRef = ref(storage, path);
-
-    await uploadBytes(storageRef, file, {
-      contentType: file.type
-    });
-
-    // Store only the private storage path, not a public URL.
-    const { updateDoc } = await import(
-      "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"
-    );
-
-    await updateDoc(requestRef, {
-      paymentProofPath: path
     });
 
     licenseForm.reset();
-
     status.textContent =
-      "Application submitted successfully! Payment verification is pending. Application ID: " +
-      requestRef.id;
+      "Application submitted successfully! Await admin review.";
 
-  } catch (err) {
-    console.error(err);
-
+  } catch (error) {
+    console.error(error);
     status.textContent =
-      "Submission could not be completed. Please contact the administrator with your transaction details.";
+      "Submission failed. Please try again later.";
   } finally {
     button.disabled = false;
   }
 });
 
 // CONTACT FORM
-async function submitContact() {
-  const f = $("#contactForm");
+const contactForm = $("#contactForm");
 
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
+contactForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const b = f.querySelector("button");
-    b.disabled = true;
+  const button = contactForm.querySelector("button");
+  const status = $("#contactStatus");
+  const data = new FormData(contactForm);
 
-    $("#contactStatus").textContent = "Sending...";
+  button.disabled = true;
+  status.textContent = "Sending message...";
 
-    try {
-      const data = Object.fromEntries(
-        new FormData(f).entries()
-      );
+  try {
+    await addDoc(collection(db, "messages"), {
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      subject: String(data.get("subject") || "").trim(),
+      message: String(data.get("message") || "").trim(),
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
 
-      await addDoc(collection(db, "messages"), {
-        ...data,
-        status: "pending",
-        createdAt: serverTimestamp()
-      });
+    contactForm.reset();
+    status.textContent = "Your message has been received.";
 
-      f.reset();
-      $("#contactStatus").textContent = "Message received.";
-
-    } catch (err) {
-      console.error(err);
-      $("#contactStatus").textContent =
-        "Could not send message. Please try again.";
-    } finally {
-      b.disabled = false;
-    }
-  });
-}
-
-submitContact();
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Message could not be sent. Try again.";
+  } finally {
+    button.disabled = false;
+  }
+});
 
 // PUBLIC MUSIC LIBRARY
 async function loadPublic() {
+  const grid = $("#songGrid");
+
   try {
-    const snap = await getDocs(
+    const snapshot = await getDocs(
       query(
         collection(db, "publicSongs"),
         orderBy("createdAt", "desc"),
@@ -219,43 +117,48 @@ async function loadPublic() {
       )
     );
 
-    if (!snap.empty) {
-      $("#songGrid").innerHTML = "";
+    grid.replaceChildren();
 
-      snap.forEach(d => {
-        const x = d.data();
-
-        const el = document.createElement("article");
-        el.className = "song";
-
-        const cover = document.createElement("div");
-        cover.className = "cover";
-        cover.textContent = "NM";
-
-        const h = document.createElement("h3");
-        h.textContent = x.title || "Untitled";
-
-        const p = document.createElement("p");
-        p.className = "muted";
-        p.textContent = x.artist || "Nur Muhammad";
-
-        el.append(cover, h, p);
-
-        if (x.link) {
-          const a = document.createElement("a");
-          a.className = "tag";
-          a.href = x.link;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.textContent = "Listen ↗";
-          el.append(a);
-        }
-
-        $("#songGrid").append(el);
-      });
+    if (snapshot.empty) {
+      grid.textContent = "No music has been published yet.";
+      return;
     }
-  } catch (err) {
-    console.warn("Music loading failed:", err);
+
+    snapshot.forEach(documentSnapshot => {
+      const song = documentSnapshot.data();
+
+      const article = document.createElement("article");
+      article.className = "song";
+
+      const cover = document.createElement("div");
+      cover.className = "cover";
+      cover.textContent = "NM";
+
+      const title = document.createElement("h3");
+      title.textContent = song.title || "Untitled";
+
+      const artist = document.createElement("p");
+      artist.className = "muted";
+      artist.textContent = song.artist || "Nur Muhammad";
+
+      article.append(cover, title, artist);
+
+      if (song.link) {
+        const link = document.createElement("a");
+        link.className = "tag";
+        link.href = song.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Listen ↗";
+        article.append(link);
+      }
+
+      grid.append(article);
+    });
+
+  } catch (error) {
+    console.error("Music loading failed:", error);
+    grid.textContent = "Music library is temporarily unavailable.";
   }
 }
 
